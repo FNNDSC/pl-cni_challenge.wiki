@@ -30,4 +30,12 @@ The plugin can be run in two modes:
 
 ### App and Challenge Requirements
 
+Python Packages that are required should be listed in requirements.txt which will be pip installed and included in the docker container. The Docker image would be run on the test data with the following command
 
+`sudo docker run --rm -v $(pwd)/inputdir:/incoming -v $(pwd)/outputdir:/outgoing ${your_Docker_account name}/${cni_challenge_DockerRepo} cni_challenge.py /incoming /outgoing`
+
+Input and Output directories are named inputdir and outputdir, respectively. You code should expected to read data from inputdir as is structured in the pl-cni_challenge repo as this is how your test data will be structured.
+
+Output should be two text files in the outputdir:
+* Classification.txt
+* Scores.txt
